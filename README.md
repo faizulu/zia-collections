@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zia Collections
 
-## Getting Started
+Premium modest-fashion ecommerce storefront for **Zia Collections** — abayas, hijabs, girls’ modestwear and accessories.
 
-First, run the development server:
+Stack: Next.js, TypeScript, Tailwind CSS, custom UI with Radix primitives.
+
+## Getting started
 
 ```bash
+cd zia-collections
+cp .env.example .env.local
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Brand assets
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Place the real logo files here when available. Do not replace them with a generated logo.
 
-## Learn More
+- `public/brand/logo.png`
+- `public/brand/logo-light.png`
+- `public/brand/logo-dark.png`
+- `public/brand/favicon.png`
 
-To learn more about Next.js, take a look at the following resources:
+Until those files exist, the site uses a temporary **Zia** wordmark.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Product photography lives in `public/images/`. Product records in `lib/data/products.ts` accept optional `images[].src` paths so real photos can replace editorial placeholders without UI changes.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Environment
 
-## Deploy on Vercel
+See `.env.example`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `NEXT_PUBLIC_WHATSAPP_NUMBER` — digits only, no `+` required by `wa.me`
+- `NEXT_PUBLIC_CURRENCY` — default `INR`
+- `MONGODB_URI` — unused until the data services are switched from mock data
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Architecture
+
+UI never reads product arrays directly. Pages call:
+
+- `services/productService.ts`
+- `services/categoryService.ts`
+- `services/orderService.ts`
+
+The first version uses `lib/data/products.ts`. Those services can later query MongoDB without rewriting components.
+
+Cart and wishlist persist in the browser via Zustand.
+
+Checkout is a mock flow that prepares a payload for a future payment gateway.
+
+Policy, size-guide and fabric-composition fields are placeholders wherever the client has not supplied real information.
