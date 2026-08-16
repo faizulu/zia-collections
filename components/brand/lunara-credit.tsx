@@ -46,7 +46,7 @@ export function LunaraCredit({ className }: { className?: string }) {
       className={className}
       aria-label="Lunara on Instagram"
     >
-      <LunaraMark className="h-10 w-10 text-foreground" />
+      <LunaraMark className="h-10 w-10 shrink-0 text-foreground" />
       <span className="leading-none">
         <span className="block text-[0.58rem] uppercase tracking-[0.18em] text-muted">Built by</span>
         <span className="mt-1 block font-kufi text-[0.72rem] uppercase tracking-[0.28em] text-foreground">

@@ -14,22 +14,25 @@ export function BrandLogo({
     return (
       <Link
         href="/"
-        className={cn("inline-flex min-w-0 items-center gap-2.5", className)}
+        className={cn("inline-flex shrink-0 items-center gap-3", className)}
         aria-label={`${siteConfig.name} home`}
       >
-        <Image
-          src={siteConfig.logo.emblem}
-          alt=""
-          width={160}
-          height={108}
-          className="h-12 w-auto shrink-0 object-contain md:h-16"
-          priority
-        />
-        <span className="min-w-0 leading-none">
+        <span className="relative block h-16 w-16 shrink-0 overflow-visible md:h-[4.75rem] md:w-[4.75rem]">
+          <Image
+            src={siteConfig.logo.emblem}
+            alt=""
+            fill
+            unoptimized
+            priority
+            sizes="76px"
+            className="object-contain object-center"
+          />
+        </span>
+        <span className="leading-none">
           <span className="block font-serif text-[1.7rem] font-bold leading-none md:text-3xl">
             Zia
           </span>
-          <span className="mt-0.5 block font-kufi text-[0.62rem] uppercase tracking-[0.16em] text-muted">
+          <span className="mt-1 block font-kufi text-[0.62rem] uppercase tracking-[0.18em] text-muted">
             Collections
           </span>
         </span>

@@ -14,7 +14,7 @@ export const siteConfig = {
   hubNote: "Available at our hub with full safety & precautions.",
   logo: {
     src: "/brand/logo-mark.png",
-    emblem: "/brand/logo-emblem.png",
+    emblem: "/brand/logo-circle.png",
     light: "/brand/logo-light.png",
     dark: "/brand/logo-dark.png",
     fallback: "/brand/logo.svg",

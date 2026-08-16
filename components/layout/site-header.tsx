@@ -27,13 +27,13 @@ export function SiteHeader() {
     <>
       <header
         className={cn(
-          "sticky top-0 z-40 transition-all duration-300",
+          "sticky top-0 z-40 overflow-visible transition-all duration-300",
           solid
             ? "border-b border-border/70 bg-background/95 backdrop-blur-md"
             : "border-b border-transparent bg-background",
         )}
       >
-        <div className="mx-auto grid h-[4.25rem] max-w-7xl grid-cols-[2.5rem_minmax(0,1fr)_2.5rem] items-center px-2 md:flex md:h-24 md:justify-between md:px-8">
+        <div className="mx-auto grid min-h-[5.5rem] max-w-7xl grid-cols-[2.5rem_minmax(0,1fr)_2.5rem] items-center px-2 py-2 md:flex md:min-h-[6.5rem] md:justify-between md:px-8">
           <button
             type="button"
             aria-label="Open menu"

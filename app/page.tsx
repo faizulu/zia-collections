@@ -1,3 +1,4 @@
+import { AddedPhotos } from "@/components/home/added-photos";
 import { FabricStory } from "@/components/home/fabric-story";
 import { HomeHero } from "@/components/home/home-hero";
 import { InstagramSection } from "@/components/home/instagram-section";
@@ -18,6 +19,7 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
+      <AddedPhotos />
       <LookbookIndex />
       <FabricStory />
       <ShopByColor />

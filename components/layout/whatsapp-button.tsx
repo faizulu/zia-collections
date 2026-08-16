@@ -27,7 +27,7 @@ export function WhatsAppButton({ productName }: { productName?: string }) {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with Zia on WhatsApp"
-      className="fixed bottom-20 right-4 z-40 flex size-12 items-center justify-center bg-[#5B7F5A] text-white shadow-soft md:bottom-6 md:right-6"
+      className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] right-4 z-40 flex size-12 items-center justify-center bg-[#5B7F5A] text-white shadow-soft md:bottom-6 md:right-6"
     >
       <MessageCircle size={20} />
     </a>

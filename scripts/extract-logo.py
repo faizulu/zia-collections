@@ -87,3 +87,22 @@ oy = (256 - fitted.height) // 2
 square.paste(fitted, (ox, oy), fitted)
 square.save(FAV, "PNG")
 print("wrote", OUT, rgba.size, "alpha mean", float(np.array(rgba)[:, :, 3].mean()))
+
+# Full circular emblem for the header (hijab + script Zia + wreath only).
+EMBLEM = ROOT / "public" / "brand" / "logo-emblem.png"
+CIRCLE = ROOT / "public" / "brand" / "logo-circle.png"
+mark = np.array(rgba)
+alpha = mark[:, :, 3]
+circle_img = rgba.crop((184, 121, 518, 462))
+pad = 40
+side = max(circle_img.size) + pad * 2
+emblem = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+emblem.paste(
+    circle_img,
+    ((side - circle_img.size[0]) // 2, (side - circle_img.size[1]) // 2),
+    circle_img,
+)
+emblem.save(EMBLEM, "PNG")
+emblem.save(CIRCLE, "PNG")
+print("wrote", EMBLEM, emblem.size)
+

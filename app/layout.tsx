@@ -62,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" className="pb-20 md:pb-0">
+        <main id="main">
           {children}
         </main>
         <SiteFooter />

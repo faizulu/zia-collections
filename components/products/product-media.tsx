@@ -26,7 +26,12 @@ export function ProductMedia({
         fill
         sizes={sizes}
         priority={priority}
-        className={cn("object-cover", className)}
+        className={cn(
+          image.src.endsWith(".png") && image.src.includes("/catalog/")
+            ? "object-contain bg-surface"
+            : "object-cover",
+          className,
+        )}
       />
     );
   }

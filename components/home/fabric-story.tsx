@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export function FabricStory() {
   const nida = fabricStories.find((item) => item.slug === "nida")!;
-  const georgette = fabricStories.find((item) => item.slug === "georgette")!;
+  const zoom = fabricStories.find((item) => item.slug === "zoom")!;
   const chiffon = fabricStories.find((item) => item.slug === "chiffon")!;
   const cotton = fabricStories.find((item) => item.slug === "cotton")!;
 
@@ -43,7 +43,7 @@ export function FabricStory() {
             featured
             className="min-h-[440px] md:col-span-7 md:row-span-2 md:min-h-0"
           />
-          <FabricPanel fabric={georgette} className="min-h-[260px] md:col-span-5 md:min-h-0" />
+          <FabricPanel fabric={zoom} className="min-h-[260px] md:col-span-5 md:min-h-0" />
           <div className="grid gap-3 sm:grid-cols-2 md:col-span-5 md:h-full">
             <FabricPanel fabric={chiffon} className="min-h-[240px] md:h-full md:min-h-0" />
             <FabricPanel fabric={cotton} className="min-h-[240px] md:h-full md:min-h-0" />

@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-border bg-surface">
+    <footer className="mt-20 border-t border-border bg-surface pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-0">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-4 md:px-8">
         <div>
           <BrandLogo size="footer" />
@@ -28,7 +28,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-border bg-background">
         <div className="mx-auto flex max-w-7xl justify-center px-5 py-7 md:px-8">
-          <LunaraCredit className="inline-flex items-center gap-3" />
+          <LunaraCredit className="inline-flex items-center gap-3 overflow-visible" />
         </div>
       </div>
     </footer>
